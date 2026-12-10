@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.private/
+playwright-report/
+test-results/
+FINAL_RESULT.json

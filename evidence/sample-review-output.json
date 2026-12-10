@@ -1,0 +1,11 @@
+{
+  "synthetic": true,
+  "mode": "manual-browser-demo",
+  "supplier": "Northline Paper Studio",
+  "invoice_number": "DEMO-1042",
+  "currency": "USD",
+  "total": 480,
+  "payment_terms": null,
+  "missing_terms_acknowledged": true,
+  "status": "reviewed"
+}
