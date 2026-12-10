@@ -28,7 +28,7 @@ for (const width of [320, 375, 768, 1440])
     );
     await expect(page.locator("link[rel=icon]")).toHaveAttribute(
       "href",
-      "/favicon.svg",
+      "./favicon.svg",
     );
     expect(
       await page.evaluate(

@@ -20,7 +20,7 @@ npm run build
 npm run preview
 ```
 
-The build copies only `public/` into `dist/`. There is no bundler, runtime package, external font, CDN, paid service or environment variable. The development server is a local preview utility, not an internet-facing production server. On static hosting, supply equivalent CSP/security headers and serve the contents of `dist/` at the domain root. No publishing has been performed.
+The build copies only `public/` into `dist/`. There is no bundler, runtime package, external font, CDN, paid service or environment variable. The development server is a local preview utility, not an internet-facing production server. On static hosting, supply equivalent CSP/security headers and serve the contents of `dist/` either at the domain root or under a project directory such as `/stillform/`. The exact same build supports both: entry assets are document-relative, the sample module is module-relative, and navigation stays on local fragments. Keep the directory URL's trailing slash (or use `/stillform/index.html`); a static host should redirect `/stillform` to `/stillform/`. Do not rewrite missing asset requests to the HTML page. Publishing and actual hosted verification are separate deployment-owner steps; a local passing test does not establish the hosted URL works.
 
 ## Try the complete workflow
 
@@ -58,7 +58,9 @@ npm test
 
 Browser installation can be omitted when the matching Playwright cache is already installed. Package versions and transitive dependencies are locked. Tests automatically build, serve on loopback, then stop the owned server. Do not run a second preview on port 4174 during tests.
 
-`npm test` runs eight developer-owned Chromium tests: synthetic review/reset/download, required fields/email and repeated draft downloads, keyboard menu/Escape/anchor closure, explicit missing-field acknowledgement and stale-export prevention, plus production runtime/axe/screenshots at 320, 375, 768 and 1440 CSS pixels. Screenshots are real headless browser renders, not design mockups. Tests assert no console/page errors or failing asset responses in the capture flow. Contact tests also assert no external requests.
+`npm test` runs ten developer-owned Chromium tests: synthetic review/reset/download, required fields/email and repeated draft downloads, keyboard menu/Escape/anchor closure, explicit missing-field acknowledgement and stale-export prevention, plus production runtime/axe/screenshots at 320, 375, 768 and 1440 CSS pixels. Screenshots are real headless browser renders, not design mockups. Tests assert no console/page errors or failing asset responses in the capture flow. Contact tests also assert no external requests. Two additional production-prefix checks mount the real, unmodified build exclusively at `/stillform/` on a disposable server, rejecting requests outside that prefix. At mobile/desktop widths they check actual CSS/module/sample asset responses, favicon and JSON-fixture availability, styled rendering, fragment navigation, sample fields, review and enquiry download contents, stale-export invalidation, refresh and direct `index.html` entry. Prefix screenshots and raw execution evidence are private developer artifacts; the previously reviewed public screenshots are preserved.
+
+Run only the path regression with `npm test -- tests/deployment-prefix.spec.js`. This exercises local deployment semantics, not the current public Pages site. No separate deployment-only UI or generated substitute demo is used.
 
 `evidence/VERIFICATION.md` records actual execution, limitations and evidence. Automated checks are not an accessibility certification; independent QA and client review remain separate. No Lighthouse score is claimed.
 
